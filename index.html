@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Congratulations Lucky! - HEC Paris</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #0a2540, #1e3a8a);
+      color: white;
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      text-align: center;
+      position: relative;
+    }
+    .container {
+      z-index: 10;
+      max-width: 85%;
+    }
+    .logo {
+      max-width: 220px;
+      margin-bottom: 40px;
+      filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.6));
+    }
+    h1 {
+      font-size: 4.2rem;
+      margin: 0 0 25px 0;
+      text-shadow: 0 0 20px rgba(255, 215, 0, 0.9);
+      line-height: 1.1;
+    }
+    p {
+      font-size: 1.85rem;
+      margin: 0;
+      line-height: 1.4;
+      opacity: 0.95;
+    }
+
+    /* Fireworks Background - improved */
+    .fireworks {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .firework {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      box-shadow: 0 0 12px currentColor;
+      animation: firework-rise 4.5s ease-out forwards;
+      opacity: 0;
+    }
+    @keyframes firework-rise {
+      0% {
+        transform: translateY(110vh) scale(0.3);
+        opacity: 0.7;
+      }
+      35% {
+        opacity: 1;
+      }
+      65% {
+        transform: translateY(var(--explode-y)) scale(1.1);
+      }
+      100% {
+        transform: translateY(var(--explode-y)) scale(0);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fireworks container -->
+  <div class="fireworks" id="fireworks"></div>
+
+  <div class="container">
+    <!-- HEC Paris Logo -->
+    <img src="https://seeklogo.com/images/H/hec-paris-logo-1A2B3C4D5E-seeklogo.com.png" 
+         alt="HEC Paris Logo" class="logo" 
+         onerror="this.style.display='none'">
+    
+    <h1>Congratulations Lucky!🎉</h1>
+    <p>We are delighted to welcome you to the MBA program at HEC.</p>
+  </div>
+
+  <script>
+    function createFirework() {
+      const fw = document.createElement('div');
+      fw.className = 'firework';
+      
+      // Start from bottom, random horizontal position
+      const leftPos = Math.random() * 100;
+      fw.style.left = `${leftPos}vw`;
+      
+      // Explode in the lower part of the screen (background only)
+      const explodeHeight = - (Math.random() * 45 + 25); // between -25vh and -70vh
+      fw.style.setProperty('--explode-y', `${explodeHeight}vh`);
+      
+      // Nice celebratory colors
+      const colors = ['#ffd700', '#ffaa00', '#ffcc66', '#ffffff', '#66ccff'];
+      fw.style.color = colors[Math.floor(Math.random() * colors.length)];
+      
+      // Gentle timing and size
+      fw.style.animationDuration = `${Math.random() * 1.8 + 3.5}s`;
+      fw.style.width = fw.style.height = `${Math.random() * 4 + 4}px`;
+      
+      document.getElementById('fireworks').appendChild(fw);
+      
+      // Clean up after animation
+      setTimeout(() => fw.remove(), 7000);
+    }
+
+    // Gentle continuous fireworks in background
+    setInterval(() => {
+      const num = Math.random() > 0.6 ? 2 : 1;   // mostly 1, sometimes 2
+      for (let i = 0; i < num; i++) {
+        if (Math.random() > 0.3) createFirework();
+      }
+    }, 650);
+
+    // Initial burst when page loads
+    window.onload = () => {
+      for (let i = 0; i < 6; i++) {
+        setTimeout(createFirework, i * 180);
+      }
+    };
+  </script>
+</body>
+</html>
